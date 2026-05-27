@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Images used for PyAutoGUI location matching
+# You might want to uncomment these if you plan to host the icons on GitHub
+# voice_call_icon.png
+# video_call_icon.png
+# menu_dots_icon.png

@@ -1,0 +1,7 @@
+opencv-python
+mediapipe
+PyAutoGUI
+screen-brightness-control
+SpeechRecognition
+spacy
+rapidfuzz

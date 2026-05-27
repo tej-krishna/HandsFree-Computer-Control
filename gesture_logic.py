@@ -1,0 +1,35 @@
+import math
+
+class GestureLogic:
+    def __init__(self):
+        pass
+
+    def fingers_status(self, landmarks, hand_type):
+        fingers = []
+
+        if not landmarks:
+            return []
+
+        # Thumb
+        if hand_type == "Right":
+            fingers.append(1 if landmarks[4][1] < landmarks[3][1] else 0)
+        else:
+            fingers.append(1 if landmarks[4][1] > landmarks[3][1] else 0)
+
+        # Index
+        fingers.append(1 if landmarks[8][2] < landmarks[6][2] else 0)
+
+        # Middle
+        fingers.append(1 if landmarks[12][2] < landmarks[10][2] else 0)
+
+        # Ring
+        fingers.append(1 if landmarks[16][2] < landmarks[14][2] else 0)
+
+        # Pinky
+        fingers.append(1 if landmarks[20][2] < landmarks[18][2] else 0)
+
+        return fingers
+
+    def only_index_middle(self, landmarks, hand_type):
+        fingers = self.fingers_status(landmarks, hand_type)
+        return fingers == [0, 1, 1, 0, 0]
